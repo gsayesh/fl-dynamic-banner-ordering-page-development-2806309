@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Custom banner ordering page - admin, mobile, validation</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; }
+  body { position: relative; width: 1600px; height: 2000px; overflow: hidden; background: #f3f0e9; color: #15171c; font: 16px/1.45 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  * { box-sizing: border-box; }
+  .wrap { position: absolute; inset: 60px 64px 0; }
+  .eyebrow { margin: 0; color: #2b4dff; font: 600 14px/1 "JetBrains Mono", monospace; letter-spacing: 0.12em; }
+  .top { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 14px; }
+  h1 { margin: 0; font: 800 46px/1.05 "Bricolage Grotesque", Inter, sans-serif; letter-spacing: -0.02em; white-space: nowrap; }
+  .stats { display: flex; gap: 10px; }
+  .stat { padding: 10px 16px 11px; border: 1px solid #dcd7cc; border-radius: 14px; background: #fff; }
+  
+  .stat b { display: block; font: 800 22px/1.1 "Bricolage Grotesque", Inter, sans-serif; letter-spacing: -0.01em; }
+  .stat span { display: block; margin-top: 2px; color: #646a76; font-size: 12.5px; font-weight: 500; white-space: nowrap; }
+
+  .formula { display: flex; align-items: stretch; margin-top: 30px; height: 92px; border-radius: 18px; background: #15171c; color: #fff; overflow: hidden; }
+  .formula > div { display: flex; flex-direction: column; justify-content: center; padding: 0 22px; }
+  .formula .lead { flex: none; width: 236px; background: #2b4dff; font: 700 17px/1.25 Inter, sans-serif; }
+  .formula .term small { color: #9aa0ac; font-size: 12.5px; font-weight: 500; letter-spacing: 0.02em; }
+  .formula .term b { margin-top: 5px; font: 600 19px/1 "JetBrains Mono", monospace; white-space: nowrap; }
+  .formula .op { padding: 0 2px; color: #6f7582; font: 500 26px/1 "JetBrains Mono", monospace; }
+  .formula .sum { flex: 1; align-items: flex-end; padding-right: 26px; }
+  .formula .sum b { color: #c8f560; font-size: 24px; }
+
+  .row { margin-top: 50px; }
+  .cap { display: flex; align-items: baseline; gap: 12px; margin: 0 0 12px; }
+  .cap i { color: #2b4dff; font: 600 15px/1 "JetBrains Mono", monospace; font-style: normal; }
+  .cap b { font: 700 21px/1.2 Inter, sans-serif; letter-spacing: -0.012em; }
+  .cap span { color: #646a76; font-size: 15.5px; }
+  .cols { display: flex; justify-content: space-between; align-items: flex-start; }
+
+  .frame { border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px #d8d3c8, 0 26px 50px -30px rgba(40, 30, 10, 0.55); }
+  .frame .bar { display: flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px; background: #e9e6df; border-bottom: 1px solid #d8d4ca; }
+  .frame .bar i { width: 9px; height: 9px; border-radius: 50%; background: #c9c5ba; }
+  .frame .bar span { margin-left: 12px; color: #5b606b; font-size: 11.5px; font-weight: 500; }
+  .frame img, .shot img { display: block; width: 100%; }
+  .shot { border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px #d8d3c8, 0 26px 50px -30px rgba(40, 30, 10, 0.55); }
+
+  .panel { width: 452px; height: 466px; padding: 26px 28px; border-radius: 18px; background: #15171c; color: #fff; }
+  .panel h2 { margin: 0 0 16px; font: 800 27px/1.1 "Bricolage Grotesque", Inter, sans-serif; letter-spacing: -0.015em; }
+  .panel ul { margin: 0; padding: 0; list-style: none; }
+  .panel li { position: relative; padding: 9px 0 9px 30px; border-top: 1px solid #2b2f38; font-size: 15.5px; line-height: 1.35; }
+  .panel li:first-child { border-top: 0; }
+  .panel li::before { content: ""; position: absolute; left: 2px; top: 14px; width: 14px; height: 8px; border-left: 2.5px solid #c8f560; border-bottom: 2.5px solid #c8f560; transform: rotate(-45deg) scale(0.8); }
+  .panel li b { font-weight: 650; }
+  .panel li span { color: #a4aab5; }
+
+  .phone { width: 250px; padding: 8px; border-radius: 34px; background: #15171c; box-shadow: 0 30px 50px -28px rgba(20, 16, 6, 0.7); }
+  .phone img { display: block; width: 234px; border-radius: 27px; }
+  .stack { display: grid; gap: 12px; }
+  .crop { height: 292px; overflow: hidden; }
+  .crop img { margin-top: -88px; }
+  .trim { height: 214px; overflow: hidden; }
+  .themes .shot { height: 266px; overflow: hidden; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">DYNAMIC BANNER ORDERING PAGE · PHP + MYSQL · NO FRAMEWORK</p>
+  <div class="top">
+    <h1>You edit the tables. It works out the price.</h1>
+    <div class="stats">
+      <div class="stat"><b>20,000</b><span>prices: PHP = JavaScript</span></div>
+      <div class="stat"><b>40 / 40</b><span>server checks passed</span></div>
+      <div class="stat"><b>23 / 23</b><span>browser checks passed</span></div>
+    </div>
+  </div>
+
+  <div class="formula">
+    <div class="lead">Price per m² by material, plus your finishing charges</div>
+    <div class="term"><small>Standard vinyl</small><b>3.00 m² × $14.00</b></div>
+    <div class="op">+</div>
+    <div class="term"><small>Hemmed edges, 4 sides</small><b>8.00 m × $1.50</b></div>
+    <div class="op">+</div>
+    <div class="term"><small>Pole pockets, top + bottom</small><b>6.00 m × $3.00</b></div>
+    <div class="op">=</div>
+    <div class="term"><small>Per banner</small><b>$72.00</b></div>
+    <div class="term sum"><small>Two banners</small><b>$144.00</b></div>
+  </div>
+
+  <div class="row">
+    <p class="cap"><i>01</i><b>Admin panel: change a rate, see the customer's price, save.</b><span>No code. Live on the order page at once.</span></p>
+    <div class="cols">
+      <div class="frame" style="width: 984px">
+        <div class="bar"><i></i><i></i><i></i><span>yourshop.com/banner-order/admin</span></div>
+        <img src="../assets/screenshots/admin-materials.png" alt="Admin panel: materials and rates table with live price check">
+      </div>
+      <div class="panel">
+        <h2>Everything is a table you edit</h2>
+        <ul>
+          <li><b>Materials</b> <span>with price per m², order and on/off</span></li>
+          <li><b>Finishing charges</b> <span>per metre, per piece, per m² or flat</span></li>
+          <li><b>Min and max size</b>, <span>plus a maximum per material</span></li>
+          <li><b>Upload rules:</b> <span>formats, file size, resolution warning</span></li>
+          <li><b>Units, currency, minimum order</b></li>
+          <li><b>Orders</b> <span>with price as charged and artwork download</span></li>
+          <li><b>One-form installer</b> <span>and two plain-English guides</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="cols">
+      <div style="width: 800px">
+        <p class="cap"><i>02</i><b>Eyelets later? Already there.</b><span>Switched off until you tick Active.</span></p>
+        <div class="shot"><img src="../assets/screenshots/admin-finishing-table.png" alt="Finishing options table with hemmed edges, pole pockets and eyelets"></div>
+      </div>
+      <div style="width: 640px">
+        <p class="cap"><i>03</i><b>The preview draws what is priced.</b><span>16 eyelets, 16 charged.</span></p>
+        <div class="shot"><img src="../assets/screenshots/preview-eyelets.png" alt="To-scale banner preview with 16 eyelets next to a person for scale"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="cols">
+      <div style="width: 530px">
+        <p class="cap"><i>04</i><b>Mobile</b><span>Sticky total, same pricing engine.</span></p>
+        <div class="cols">
+          <div class="phone"><img src="../assets/screenshots/mobile-configure.png" alt="Mobile: preview and size"></div>
+          <div class="phone"><img src="../assets/screenshots/mobile-options.png" alt="Mobile: finishing and artwork"></div>
+        </div>
+      </div>
+      <div style="width: 404px">
+        <p class="cap"><i>05</i><b>Validation</b><span>Browser, then server.</span></p>
+        <div class="stack">
+          <div class="shot trim"><img src="../assets/screenshots/validation-size.png" alt="Width above the maximum is stopped with a clear message"></div>
+          <div class="shot crop"><img src="../assets/screenshots/validation-upload.png" alt="Files in the wrong format or over the size limit are flagged"></div>
+        </div>
+      </div>
+      <div style="width: 466px">
+        <p class="cap"><i>06</i><b>Fits your theme</b><span>Your fonts, one accent colour.</span></p>
+        <div class="stack themes">
+          <div class="shot"><img src="../assets/screenshots/theme-midnight.png" alt="The same configurator inside a dark site theme"></div>
+          <div class="shot"><img src="../assets/screenshots/theme-classic.png" alt="The same configurator inside a classic serif site theme"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

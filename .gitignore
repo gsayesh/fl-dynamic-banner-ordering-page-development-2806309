@@ -1,0 +1,7 @@
+# never publish a live configuration, customer artwork or logs
+banner-order/config.php
+banner-order/hooks.php
+banner-order/storage/uploads/*
+!banner-order/storage/uploads/.gitkeep
+banner-order/storage/logs/
+banner-order/storage/*.sqlite

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sample banner artwork (3:1) - source of sample-artwork.jpg</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@700;800&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; }
+  body { width: 3000px; height: 1000px; overflow: hidden; position: relative; background: #ffc93c; font-family: "Archivo", sans-serif; }
+  .rays { position: absolute; inset: 0; background: repeating-conic-gradient(from 3deg at 16% 112%, #ffc93c 0 7deg, #ffb41c 7deg 14deg); }
+  .glow { position: absolute; inset: 0; background: radial-gradient(circle at 16% 112%, rgba(255, 244, 200, .9) 0, rgba(255, 244, 200, 0) 46%); }
+  svg { position: absolute; inset: 0; width: 3000px; height: 1000px; }
+  .kicker { position: absolute; left: 800px; top: 128px; font-weight: 800; font-size: 74px; letter-spacing: .26em; color: #1a2142; }
+  .main { position: absolute; left: 790px; top: 226px; font-family: "Anton", sans-serif; font-size: 392px; line-height: 1.12; letter-spacing: .012em; color: #1a2142; white-space: nowrap; text-shadow: 13px 13px 0 #ff4b3a; }
+  .pill { position: absolute; left: 800px; top: 716px; height: 132px; padding: 0 58px; border-radius: 66px; background: #1a2142; color: #fffdf5; font-weight: 800; font-size: 76px; letter-spacing: .1em; display: flex; align-items: center; white-space: nowrap; }
+  .pill b { color: #ffc93c; font-weight: 800; }
+</style>
+</head>
+<body>
+<div class="rays"></div>
+<div class="glow"></div>
+<svg viewBox="0 0 3000 1000" aria-hidden="true">
+  <circle cx="480" cy="1010" r="520" fill="#fffdf5" opacity=".55"/>
+  <circle cx="480" cy="1010" r="450" fill="#ff4b3a"/>
+  <circle cx="480" cy="1010" r="330" fill="none" stroke="#fffdf5" stroke-width="22" opacity=".9"/>
+  <path d="M0 905 C 140 860 250 950 400 905 S 660 860 800 905 S 1060 950 1200 905 S 1460 860 1600 905 S 1860 950 2000 905 S 2260 860 2400 905 S 2660 950 2800 905 S 2940 880 3000 905 V1000 H0 Z" fill="#00a7a0"/>
+  <path d="M0 905 C 140 860 250 950 400 905 S 660 860 800 905 S 1060 950 1200 905 S 1460 860 1600 905 S 1860 950 2000 905 S 2260 860 2400 905 S 2660 950 2800 905 S 2940 880 3000 905" fill="none" stroke="#fffdf5" stroke-width="16" stroke-linecap="round"/>
+</svg>
+<div class="kicker">THIS WEEKEND ONLY</div>
+<div class="main">SUMMER SALE</div>
+<div class="pill">UP TO&nbsp;<b>30% OFF</b>&nbsp;EVERYTHING</div>
+</body>
+</html>

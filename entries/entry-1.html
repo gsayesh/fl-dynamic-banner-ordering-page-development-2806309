@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Custom banner ordering page - order screen</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; }
+  body { position: relative; width: 1600px; height: 1200px; overflow: hidden; background: #0e1014; font-family: Inter, system-ui, sans-serif; }
+  .light { position: absolute; inset: 0; background: radial-gradient(1200px 700px at 50% -8%, #2a2e3a 0%, rgba(42, 46, 58, 0) 70%), radial-gradient(900px 500px at 50% 112%, #1b1e27 0%, rgba(27, 30, 39, 0) 70%); }
+  .window { position: absolute; left: 100px; top: 50px; width: 1400px; border-radius: 14px; overflow: hidden; background: #f4f1ea; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 60px 120px -30px rgba(0, 0, 0, 0.75), 0 30px 60px -30px rgba(0, 0, 0, 0.6); }
+  .bar { display: flex; align-items: center; height: 44px; padding: 0 16px; background: #e9e6df; border-bottom: 1px solid #d8d4ca; }
+  .dots { display: flex; gap: 8px; width: 120px; }
+  .dots i { width: 12px; height: 12px; border-radius: 50%; background: #c9c5ba; }
+  .url { display: flex; align-items: center; justify-content: center; gap: 8px; width: 520px; height: 28px; margin: 0 auto; border-radius: 8px; background: #f7f5f0; color: #4d525c; font-size: 13px; font-weight: 500; letter-spacing: 0.01em; }
+  .url svg { display: block; }
+  .bar .pad { width: 120px; }
+  .window img { display: block; width: 1400px; height: 1056px; }
+</style>
+</head>
+<body>
+  <div class="light"></div>
+  <div class="window">
+    <div class="bar">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="url">
+        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="#4d525c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.500 7V5.200a2.500 2.500 0 0 1 5 0V7"/></svg>
+        yourshop.com/custom-banners
+      </div>
+      <div class="pad"></div>
+    </div>
+    <img src="../assets/screenshots/order-page.png" alt="Custom banner ordering page with live to-scale preview, size, material and finishing options and an itemised live price">
+  </div>
+</body>
+</html>

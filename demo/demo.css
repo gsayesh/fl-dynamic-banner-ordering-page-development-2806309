@@ -1,0 +1,67 @@
+/* Demo shell only: a stand-in for "your existing site" around the configurator. Not part of the PHP build. */
+:root { --site-bg: #f4f1ea; --site-ink: #15171c; --site-muted: #666b76; --site-line: #e4dfd5; --site-head: #ffffff; --ribbon-h: 44px; }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 60px; }
+body { margin: 0; background: var(--site-bg); color: var(--site-ink); font: 15px/1.5 Inter, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+
+.demo-ribbon { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 16px; height: var(--ribbon-h); padding: 0 clamp(12px, 3vw, 28px); background: #0f1115; color: #c9cdd5; font: 500 13px/1 Inter, system-ui, sans-serif; }
+.demo-ribbon b { padding: 4px 8px; border-radius: 6px; background: #2b4dff; color: #fff; font-size: 11px; letter-spacing: 0.08em; }
+.demo-ribbon .demo-note { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.demo-tabs { display: flex; gap: 4px; margin-left: auto; padding: 3px; border-radius: 9px; background: rgba(255, 255, 255, 0.09); }
+.demo-tabs a { padding: 6px 12px; border-radius: 7px; color: #c9cdd5; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.demo-tabs a.is-on { background: #fff; color: #0f1115; }
+.demo-themes { display: flex; align-items: center; gap: 7px; }
+.demo-themes span { color: #8d93a0; }
+.demo-themes button { width: 20px; height: 20px; padding: 0; border: 2px solid transparent; border-radius: 50%; cursor: pointer; }
+.demo-themes button[aria-pressed="true"] { border-color: #fff; }
+.demo-themes [data-theme="paper"] { background: linear-gradient(135deg, #f4f1ea 50%, #2b4dff 50%); }
+.demo-themes [data-theme="midnight"] { background: linear-gradient(135deg, #1b1e25 50%, #c6f54b 50%); }
+.demo-themes [data-theme="classic"] { background: linear-gradient(135deg, #ffffff 50%, #c8102e 50%); }
+body.no-ribbon .demo-ribbon { display: none; }
+body.no-ribbon { --ribbon-h: 0px; }
+.demo-flash { position: fixed; left: 50%; bottom: 84px; z-index: 40; transform: translateX(-50%); padding: 11px 16px; border-radius: 12px; background: #0f1115; color: #fff; font-weight: 600; box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.5); }
+
+.site-head { display: flex; align-items: center; gap: 36px; height: 68px; padding: 0 clamp(16px, 4vw, 40px); border-bottom: 1px solid var(--site-line); background: var(--site-head); }
+.site-logo { display: flex; align-items: center; gap: 10px; color: inherit; font: 800 22px/1 "Bricolage Grotesque", Inter, sans-serif; letter-spacing: -0.03em; text-decoration: none; }
+.site-logo i { position: relative; width: 28px; height: 28px; border-radius: 8px; background: var(--site-ink); }
+.site-logo i::after { content: ""; position: absolute; inset: 8px; border-radius: 50%; background: var(--site-head); }
+.site-nav { display: flex; gap: 28px; font-weight: 500; }
+.site-nav a { padding: 23px 0; border-bottom: 2px solid transparent; color: var(--site-muted); text-decoration: none; }
+.site-nav a.is-on { border-color: var(--site-ink); color: var(--site-ink); font-weight: 650; }
+.site-tools { display: flex; gap: 18px; margin-left: auto; color: var(--site-ink); }
+.site-tools svg { display: block; }
+.site-main { max-width: 1400px; margin: 0 auto; padding: 22px clamp(16px, 4vw, 40px) 72px; }
+.crumbs { margin: 0 0 14px; color: var(--site-muted); font-size: 13px; }
+.crumbs span { margin: 0 6px; opacity: 0.6; }
+.site-foot { padding: 24px clamp(16px, 4vw, 40px) 40px; border-top: 1px solid var(--site-line); color: var(--site-muted); font-size: 13px; text-align: center; }
+
+/* the configurator picks up the fonts of the page; the demo only chooses a heading face and a mono */
+.bnr { --bnr-font-display: "Bricolage Grotesque", Inter, sans-serif; --bnr-font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; }
+
+/* --- two more "site themes" to show the same block inside very different sites */
+body.theme-midnight { --site-bg: #14161b; --site-ink: #f1f2f4; --site-muted: #9aa0ac; --site-line: #2b2f38; --site-head: #191c22; }
+body.theme-midnight .bnr {
+  --bnr-accent: #c6f54b !important; --bnr-on-accent: #14161b; --bnr-ink: #f1f2f4; --bnr-muted: #9ea4b0; --bnr-line: #30343e; --bnr-surface: #1c1f26; --bnr-soft: #262a33;
+  --bnr-danger: #ff8073; --bnr-warn: #f0b84a; --bnr-ok: #62d49b;
+  --bnr-wall-a: #2b2f39; --bnr-wall-b: #20232b; --bnr-floor-a: #191b21; --bnr-floor-b: #121418; --bnr-skirt: #30343f; --bnr-light: #4a5060; --bnr-halo: #c6f54b; --bnr-person: #555b68; --bnr-dim: #f1f2f4; --bnr-dim-text: #14161b;
+}
+body.theme-classic { --site-bg: #ffffff; --site-ink: #1c1c1c; --site-muted: #6a6a6a; --site-line: #dddddd; --site-head: #ffffff; font-family: Georgia, "Times New Roman", serif; }
+body.theme-classic .site-logo, body.theme-classic .bnr { --bnr-font-display: Georgia, "Times New Roman", serif; }
+body.theme-classic .site-logo { font-family: Georgia, serif; letter-spacing: -0.01em; }
+body.theme-classic .bnr {
+  --bnr-accent: #c8102e !important; --bnr-ink: #1c1c1c; --bnr-muted: #666666; --bnr-line: #d9d9d9; --bnr-soft: #f4f4f4; --bnr-radius: 4px;
+  /* a light wall instead of the default dark studio */
+  --bnr-wall-a: #f6f6f6; --bnr-wall-b: #e6e6e6; --bnr-floor-a: #d2d2d2; --bnr-floor-b: #c2c2c2; --bnr-skirt: #f2f2f2; --bnr-light: #ffffff; --bnr-halo: transparent; --bnr-edge: rgba(0, 0, 0, 0.3);
+  --bnr-person: #b0b0b0; --bnr-cord: #77705f; --bnr-dim: #1c1c1c; --bnr-dim-text: #ffffff; --bnr-stage-note: #666666; --bnr-stage-tag: #1c1c1c; --bnr-stage-tag-line: transparent;
+}
+body.theme-classic .bnr .bnr-input, body.theme-classic .bnr .bnr-opt, body.theme-classic .bnr .bnr-cta, body.theme-classic .bnr .bnr-drop { border-radius: 4px; }
+
+/* admin demo: keep the sticky sidebar below the ribbon */
+.bnra-body .bnra { min-height: calc(100vh - var(--ribbon-h)); }
+.bnra-body .bnra-side { top: var(--ribbon-h); height: calc(100vh - var(--ribbon-h)); }
+
+@media (max-width: 860px) {
+  .demo-ribbon .demo-note, .demo-themes span { display: none; }
+  .site-head { gap: 16px; height: 58px; }
+  .site-nav { display: none; }
+}

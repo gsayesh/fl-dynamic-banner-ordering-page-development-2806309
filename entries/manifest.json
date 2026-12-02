@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "html": "entry-1.html",
+      "width": 1600,
+      "height": 1200,
+      "scale": 2,
+      "detail": "entry-1-detail.html",
+      "detail_width": 1600,
+      "detail_height": 2000,
+      "title": "Working banner order page + admin (PHP/MySQL)",
+      "description": "A working build, not a mockup: customers enter any width and height inside your limits, choose a material and finishing (hem, pole pockets; eyelets built in, switched off) and upload artwork or guidelines, while a to-scale preview and an itemised price per m² update as they type. Shown in ink #15171C, paper #F4F1EA and blue #2B4DFF with Bricolage Grotesque, Inter and JetBrains Mono; on your site it takes your fonts and accent colour. On award you receive the full PHP 8 + MySQL source (no framework), SQL schema, one-form installer, admin panel for rates, size limits, finishing charges, upload rules and orders, server-side validation and re-pricing, deployment and hand-off guides, pricing tests and PNG screenshots. Unlimited revisions, any change (colour, font, layout, text) delivered within a few hours: rate or comment and I will revise.\nLive demo: {{LIVE_URL}}\nSource code: {{REPO_URL}}",
+      "pdf": false,
+      "model": "fable"
+    }
+  ]
+}
